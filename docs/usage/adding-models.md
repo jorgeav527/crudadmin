@@ -22,13 +22,13 @@ First, create your SQLAlchemy model with proper field definitions:
     ```python
     from sqlalchemy import Column, Integer, String, Boolean, DateTime, func
     from sqlalchemy.orm import DeclarativeBase
-    
+
     class Base(DeclarativeBase):
         pass
 
     class User(Base):
         __tablename__ = "users"
-        
+
         id = Column(Integer, primary_key=True)
         username = Column(String(50), unique=True, nullable=False)
         email = Column(String(100), unique=True, nullable=False)
@@ -120,7 +120,7 @@ The `add_view()` method accepts several parameters to configure your model's adm
 
 !!! tip "Key Benefits of select_schema"
     Use `select_schema` when your model has:
-    
+
     - **TSVector fields** that cause `NotImplementedError`
     - **Large binary/text fields** that slow down list views
     - **Sensitive fields** you want to hide from admin users
@@ -337,7 +337,7 @@ class UserManagementCreate(BaseModel):
     role: str = Field(..., pattern="^(admin|moderator|user)$")
     department: Optional[str] = None
     is_active: bool = True
-    
+
     @validator('password')
     def validate_password(cls, v):
         if not re.search(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]', v):
@@ -378,13 +378,13 @@ class ProductCreateAdvanced(BaseModel):
     price: Decimal = Field(..., gt=0, le=999999.99, decimal_places=2)
     weight: Optional[float] = Field(None, gt=0, le=1000)
     dimensions: Optional[str] = Field(None, regex=r'^\d+x\d+x\d+$')
-    
+
     @validator('name')
     def validate_name(cls, v):
         if any(char in v for char in ['<', '>', '&']):
             raise ValueError('Product name cannot contain HTML characters')
         return v.title()  # Auto-capitalize
-    
+
     @validator('price')
     def validate_price(cls, v):
         if v > 10000:
@@ -410,7 +410,7 @@ class BaseSchema(BaseModel):
     """Base schema with common audit fields"""
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    
+
     class Config:
         # Don't include audit fields in forms (auto-generated)
         fields = {'created_at': {'exclude': True}, 'updated_at': {'exclude': True}}
@@ -454,9 +454,9 @@ The `select_schema` parameter allows you to exclude problematic fields from all 
 
 ??? info "When to Use select_schema"
     Use `select_schema` when you encounter:
-    
+
     - **TSVector fields** causing `NotImplementedError` in admin views
-    - **Large binary fields** that slow down list views  
+    - **Large binary fields** that slow down list views
     - **Computed fields** that don't need to be displayed
     - **Sensitive fields** that should be hidden from admin users
     - **Complex JSON fields** that break admin display formatting
@@ -473,12 +473,12 @@ from datetime import datetime
 # SQLAlchemy model with TSVector for full-text search
 class Document(Base):
     __tablename__ = "documents"
-    
+
     id = Column(Integer, primary_key=True)
     title = Column(String(200), nullable=False)
     content = Column(Text, nullable=False)
     created_at = Column(DateTime, default=func.now())
-    
+
     # This field causes NotImplementedError in admin views
     search_vector = Column(TSVectorType('title', 'content'))
 
@@ -520,14 +520,14 @@ from datetime import datetime
 
 class Article(Base):
     __tablename__ = "articles"
-    
+
     id = Column(Integer, primary_key=True)
     title = Column(String(200), nullable=False)
     content = Column(Text, nullable=False)
     author_id = Column(Integer, nullable=False)
     created_at = Column(DateTime, default=func.now())
     updated_at = Column(DateTime, default=func.now(), onupdate=func.now())
-    
+
     # Problematic fields
     search_vector = Column(TSVectorType('title', 'content'))  # TSVector
     thumbnail_data = Column(LargeBinary)  # Large binary data
@@ -541,7 +541,7 @@ class ArticleCreate(BaseModel):
     author_id: int = Field(..., gt=0)
 
 class ArticleUpdate(BaseModel):
-    title: Optional[str] = Field(None, min_length=1, max_length=200)  
+    title: Optional[str] = Field(None, min_length=1, max_length=200)
     content: Optional[str] = None
 
 # Select schema excludes all problematic fields
@@ -568,7 +568,7 @@ admin.add_view(
 ```python
 class BlogPost(Base):
     __tablename__ = "blog_posts"
-    
+
     id = Column(Integer, primary_key=True)
     title = Column(String(200))
     slug = Column(String(200), unique=True)
@@ -576,7 +576,7 @@ class BlogPost(Base):
     content = Column(Text)  # Full content - too long for list view
     published = Column(Boolean, default=False)
     created_at = Column(DateTime, default=func.now())
-    
+
     # Large fields that slow down list views
     full_content = Column(Text)  # Very long article content
     raw_html = Column(Text)  # HTML version
@@ -613,14 +613,14 @@ admin.add_view(
 ```python
 class User(Base):
     __tablename__ = "users"
-    
+
     id = Column(Integer, primary_key=True)
     username = Column(String(50), unique=True)
     email = Column(String(100), unique=True)
     role = Column(String(20), default="user")
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=func.now())
-    
+
     # Sensitive fields to hide from admin views
     hashed_password = Column(String(128))  # Password hash
     reset_token = Column(String(128))  # Password reset token
@@ -660,15 +660,15 @@ admin.add_view(
     **Performance:**
     - Faster list views by excluding large fields
     - Reduced database query size and network transfer
-    
+
     **Reliability:**
     - Prevents `NotImplementedError` from problematic field types
     - Avoids display issues with complex data structures
-    
+
     **Security:**
     - Hides sensitive fields from admin interface
     - Maintains field access for create/update operations
-    
+
     **User Experience:**
     - Cleaner admin interface with relevant fields only
     - Better responsive design without wide data columns
@@ -694,7 +694,7 @@ admin.add_view(
 # ❌ Incorrect - Field names don't match model
 class UserCreate(BaseModel):
     user_name: str  # Model has 'username'
-    
+
 # ✅ Correct - Field names match model
 class UserCreate(BaseModel):
     username: str
@@ -706,7 +706,7 @@ class UserCreate(BaseModel):
 class UserCreate(BaseModel):
     username: str
     # Missing 'email' which is required in model
-    
+
 # ✅ Correct - All required fields included
 class UserCreate(BaseModel):
     username: str
@@ -742,4 +742,4 @@ Once you've successfully added models to your admin interface:
 - **[Learn the Interface](interface.md)** to effectively use your new admin panel
 - **[Handle Problematic Fields](#handling-problematic-fields)** to solve TSVector and performance issues
 
-For more advanced features like custom field widgets and complex relationships, see the [Advanced Section](../advanced/overview.md). 
+For more advanced features like custom field widgets and complex relationships, see the [Advanced Section](../advanced/overview.md).

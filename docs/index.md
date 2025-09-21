@@ -60,7 +60,7 @@ Here's how simple it is to get a complete admin interface running:
     ```python
     from sqlalchemy import Column, Integer, String
     from sqlalchemy.orm import DeclarativeBase
-    
+
     class Base(DeclarativeBase):
         pass
 
@@ -75,7 +75,7 @@ Here's how simple it is to get a complete admin interface running:
 ??? note "Define your Pydantic schemas (click to expand)"
     ```python
     from pydantic import BaseModel, EmailStr
-    
+
     class UserCreate(BaseModel):
         username: str
         email: EmailStr
@@ -126,7 +126,7 @@ async def lifespan(app: FastAPI):
     # Initialize database tables
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    
+
     # Initialize admin interface
     await admin.initialize()
     yield
@@ -174,7 +174,7 @@ For production use with different session backends:
 # For Redis sessions (recommended for production)
 uv add "crudadmin[redis]"
 
-# For Memcached sessions  
+# For Memcached sessions
 uv add "crudadmin[memcached]"
 
 # For PostgreSQL/MySQL admin databases
@@ -213,7 +213,7 @@ admin = CRUDAdmin(
     session=get_session,
     SECRET_KEY="your-secret-key",
     initial_admin={
-        "username": "admin", 
+        "username": "admin",
         "password": "admin123"
     }
 )
@@ -240,21 +240,21 @@ redis_config = RedisConfig(url="redis://localhost:6379")
 admin = CRUDAdmin(
     session=get_session,
     SECRET_KEY=os.environ["ADMIN_SECRET_KEY"],
-    
+
     # Session backend
     session_backend="redis",
     redis_config=redis_config,
-    
+
     # Session management settings
     max_sessions_per_user=3,
     session_timeout_minutes=15,
-    
+
     # Security features
     allowed_ips=["10.0.0.1"],
     allowed_networks=["192.168.1.0/24"],
     secure_cookies=True,
     enforce_https=True,
-    
+
     # Event tracking
     track_events=True,
     track_sessions_in_db=True,
@@ -270,7 +270,7 @@ from crudadmin.admin_interface.model_view import PasswordTransformer
 # Password handling for user models
 password_transformer = PasswordTransformer(
     password_field="password",
-    hashed_field="hashed_password", 
+    hashed_field="hashed_password",
     hash_function=hash_password,
     required_fields=["username", "email"]
 )
@@ -335,7 +335,7 @@ Once set up, CRUDAdmin provides:
 
 - **Admin Dashboard**: Overview of your models and system health
 - **Model Management**: Auto-generated forms for CRUD operations
-- **User Authentication**: Secure login/logout with session management  
+- **User Authentication**: Secure login/logout with session management
 - **Event Logs**: Track all admin actions with full audit trails
 - **Health Monitoring**: Real-time system status and diagnostics
 - **Security Features**: CSRF protection, rate limiting, IP restrictions
@@ -351,4 +351,3 @@ Once set up, CRUDAdmin provides:
 ## License
 
 [`MIT`](community/LICENSE.md)
-

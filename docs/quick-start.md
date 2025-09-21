@@ -41,7 +41,7 @@ Assuming you have your SQLAlchemy model, Pydantic schemas and database connectio
     ```python
     from sqlalchemy import Column, Integer, String, Boolean, DateTime, func
     from sqlalchemy.orm import DeclarativeBase
-    
+
     class Base(DeclarativeBase):
         pass
 
@@ -59,7 +59,7 @@ Assuming you have your SQLAlchemy model, Pydantic schemas and database connectio
     ```python
     from pydantic import BaseModel, EmailStr
     from typing import Optional
-    
+
     class UserCreate(BaseModel):
         username: str
         email: EmailStr
@@ -75,10 +75,10 @@ Assuming you have your SQLAlchemy model, Pydantic schemas and database connectio
 ??? note "Set up your database connection (click to expand)"
     ```python
     from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-    
+
     DATABASE_URL = "sqlite+aiosqlite:///./admin_demo.db"
     engine = create_async_engine(DATABASE_URL, echo=True)
-    
+
     # Create database session dependency
     async def get_session():
         async with AsyncSession(engine) as session:
@@ -121,7 +121,7 @@ async def lifespan(app: FastAPI):
     # Create tables
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    
+
     # Initialize admin interface
     await admin.initialize()
     yield
@@ -171,19 +171,19 @@ This prevents accidentally committing:
 
 4. **Start managing your data:**
     - View existing users
-    - Create new users  
+    - Create new users
     - Edit user information
     - Delete users (if enabled)
 
 ## What You Get Out of the Box
 
-✅ **Secure Authentication** - Login/logout with session management  
-✅ **Auto-Generated Forms** - Create and edit forms built from your Pydantic schemas  
-✅ **Data Tables** - Paginated, sortable tables for viewing your data  
-✅ **CRUD Operations** - Full Create, Read, Update, Delete functionality  
-✅ **Responsive UI** - Works on desktop and mobile devices  
-✅ **Dark/Light Themes** - Toggle between themes  
-✅ **Input Validation** - Built-in validation using your Pydantic schemas  
+✅ **Secure Authentication** - Login/logout with session management
+✅ **Auto-Generated Forms** - Create and edit forms built from your Pydantic schemas
+✅ **Data Tables** - Paginated, sortable tables for viewing your data
+✅ **CRUD Operations** - Full Create, Read, Update, Delete functionality
+✅ **Responsive UI** - Works on desktop and mobile devices
+✅ **Dark/Light Themes** - Toggle between themes
+✅ **Input Validation** - Built-in validation using your Pydantic schemas
 
 ## Next Steps
 
@@ -199,7 +199,7 @@ Now that you have a basic admin interface running, you might want to:
 
 !!! warning "Security Notice"
     The example above uses a simple password and secret key for demonstration. In production:
-    
+
     - Use strong, randomly generated secret keys
     - Use environment variables for sensitive configuration
     - Consider using Redis for session storage: `uv add "crudadmin[redis]"`

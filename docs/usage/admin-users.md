@@ -61,7 +61,7 @@ async def create_admin_user(username: str, password: str):
         username=username,
         password=password  # Will be hashed automatically
     )
-    
+
     # Get admin database session
     async for admin_session in admin.db_config.get_admin_db():
         try:
@@ -71,13 +71,13 @@ async def create_admin_user(username: str, password: str):
                 username=username,
                 hashed_password=hashed_password,
             )
-            
+
             await admin.db_config.crud_users.create(
                 admin_session, object=internal_data
             )
             await admin_session.commit()
             print(f"Created admin user: {username}")
-            
+
         except Exception as e:
             print(f"Error creating user: {e}")
             await admin_session.rollback()
@@ -175,23 +175,23 @@ async def update_admin_user(
         update_data["username"] = new_username
     if new_password:
         update_data["password"] = new_password  # Will be hashed automatically
-    
+
     if not update_data:
         print("No changes to make")
         return
-    
+
     user_update = AdminUserUpdate(**update_data)
-    
+
     async for admin_session in admin.db_config.get_admin_db():
         try:
             await admin.db_config.crud_users.update(
-                admin_session, 
-                object=user_update, 
+                admin_session,
+                object=user_update,
                 id=user_id
             )
             await admin_session.commit()
             print(f"Updated user ID {user_id}")
-            
+
         except Exception as e:
             print(f"Error updating user: {e}")
             await admin_session.rollback()
@@ -327,7 +327,7 @@ def validate_strong_password(password: str) -> bool:
 def create_secure_admin(username: str, password: str):
     if not validate_strong_password(password):
         raise ValueError("Password does not meet security requirements")
-    
+
     # Create user...
 ```
 
@@ -341,7 +341,7 @@ async def audit_admin_users():
     async for admin_session in admin.db_config.get_admin_db():
         # Get all admin users
         users = await admin.db_config.crud_users.get_multi(admin_session)
-        
+
         print("Admin Users Audit:")
         print("-" * 50)
         for user in users:
@@ -364,7 +364,7 @@ async def check_active_sessions():
     """Review active admin sessions"""
     async for admin_session in admin.db_config.get_admin_db():
         sessions = await admin.db_config.crud_sessions.get_multi(admin_session)
-        
+
         print("Active Sessions:")
         print("-" * 40)
         for session in sessions:
@@ -387,19 +387,19 @@ async def reset_user_password(username: str, new_password: str):
     """Reset password for a specific user"""
     if not validate_strong_password(new_password):
         raise ValueError("New password does not meet requirements")
-    
+
     async for admin_session in admin.db_config.get_admin_db():
         try:
             # Find user by username
             user = await admin.db_config.crud_users.get(
-                admin_session, 
+                admin_session,
                 username=username
             )
-            
+
             if not user:
                 print(f"User '{username}' not found")
                 return
-            
+
             # Update password
             update_data = AdminUserUpdate(password=new_password)
             await admin.db_config.crud_users.update(
@@ -409,7 +409,7 @@ async def reset_user_password(username: str, new_password: str):
             )
             await admin_session.commit()
             print(f"Password reset for user '{username}'")
-            
+
         except Exception as e:
             print(f"Error resetting password: {e}")
             await admin_session.rollback()
@@ -426,7 +426,7 @@ Since there's no built-in disable feature, you can change their password:
 async def disable_user(username: str):
     """Effectively disable a user by setting an unusable password"""
     import secrets
-    
+
     # Set a random, unknown password
     random_password = secrets.token_urlsafe(32)
     await reset_user_password(username, random_password)
@@ -450,11 +450,11 @@ async def force_user_logout(username: str):
                 admin_session,
                 username=username
             )
-            
+
             if not user:
                 print(f"User '{username}' not found")
                 return
-            
+
             # Delete all sessions for this user
             await admin.db_config.crud_sessions.delete(
                 admin_session,
@@ -462,7 +462,7 @@ async def force_user_logout(username: str):
             )
             await admin_session.commit()
             print(f"All sessions terminated for user '{username}'")
-            
+
         except Exception as e:
             print(f"Error terminating sessions: {e}")
             await admin_session.rollback()
@@ -479,4 +479,4 @@ After setting up admin users:
 
 1. **[Learn the Interface](interface.md)** to effectively navigate and use the admin panel
 2. **[Add Models](adding-models.md)** to manage your application data
-3. Explore **[Advanced Topics](../advanced/overview.md)** for production-level user management and security features 
+3. Explore **[Advanced Topics](../advanced/overview.md)** for production-level user management and security features

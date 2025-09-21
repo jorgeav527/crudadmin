@@ -54,14 +54,14 @@ admin = CRUDAdmin(
     # Required parameters (no defaults)
     session=get_session,
     SECRET_KEY=os.environ.get("ADMIN_SECRET_KEY", "dev-key-change-in-production"),
-    
+
     # Basic interface settings
     mount_path="/admin",  # Default: "/admin"
     theme="dark-theme",   # Default: "dark-theme" (or "light-theme")
-    
+
     # Database configuration
     admin_db_path=None,   # Default: None (creates ./crudadmin_data/admin.db)
-    
+
     # Initial admin user
     initial_admin={       # Default: None - no auto-creation
         "username": "admin",
@@ -80,7 +80,7 @@ admin = CRUDAdmin(
     **Database Security:** When using SQLite, always add `*.db`, `*.sqlite`, and `crudadmin_data/` to your `.gitignore` to prevent committing sensitive data.
 
     **Production Security:** For production environments, always follow these best practices:
-    
+
     - Use strong, randomly generated secret keys.
     - Use environment variables for all sensitive configuration.
     - Use a robust session backend like Redis: `uv add "crudadmin[redis]"` (see [Session Backends](session-backends.md))
@@ -109,7 +109,7 @@ Critical for session security and cookie signing. **Never use default values in 
 ```python
 # ✅ Use environment variables
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY=os.environ["ADMIN_SECRET_KEY"]
 )
 
@@ -128,7 +128,7 @@ admin = CRUDAdmin(session=get_session, SECRET_KEY=key)
 
 # Custom path: accessible at /dashboard (must specify mount_path)
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY=key,
     mount_path="/dashboard"  # Required for non-default paths
 )
@@ -164,7 +164,7 @@ admin = CRUDAdmin(session=get_session, SECRET_KEY=key)
 
 # Custom path
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY=key,
     admin_db_path="./admin/admin_database.db"
 )
@@ -203,7 +203,7 @@ async def lifespan(app: FastAPI):
     # Initialize database
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    
+
     # Initialize admin
     await admin.initialize()
     yield
@@ -266,7 +266,7 @@ For comprehensive production configuration, see the **[Advanced Topics](../advan
 After configuring your CRUDAdmin instance:
 
 1. **[Add Models](adding-models.md)** to create your admin interface
-2. **[Set up Admin Users](admin-users.md)** for access control  
+2. **[Set up Admin Users](admin-users.md)** for access control
 3. **[Learn the Interface](interface.md)** to manage your data effectively
 
 For production deployments and advanced configurations, explore the **[Advanced Topics](../advanced/overview.md)** section for scalable session handling, comprehensive security, and audit logging.

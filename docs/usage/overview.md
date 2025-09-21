@@ -75,4 +75,4 @@ Need to jump to a specific topic? Here are the most commonly accessed sections:
 - **[Adding your first model](adding-models.md#basic-model-registration)** - Register a model and start managing data
 - **[Search and filtering](interface.md#search-and-filtering)** - Find records quickly
 - **[Performance tips](common-patterns.md#performance-optimization-patterns)** - Optimize for large datasets
-- **[Security setup](common-patterns.md#security-patterns)** - Production security configuration 
+- **[Security setup](common-patterns.md#security-patterns)** - Production security configuration

@@ -14,7 +14,7 @@ The Advanced section is designed for production deployments and complex use case
 ### 📊 Session Management
 *Coming Soon*
 
-### 📝 Event Tracking & Audit Logging  
+### 📝 Event Tracking & Audit Logging
 *Coming Soon*
 
 ### 🚀 Deployment & Scaling

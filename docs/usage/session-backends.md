@@ -60,10 +60,10 @@ admin = CRUDAdmin(
 
 ### When to Use
 
-✅ **Development environments**  
-✅ **Testing and CI/CD**  
-✅ **Single-node applications**  
-❌ **Production with multiple instances**  
+✅ **Development environments**
+✅ **Testing and CI/CD**
+✅ **Single-node applications**
+❌ **Production with multiple instances**
 ❌ **Applications requiring session persistence**
 
 ---
@@ -192,7 +192,7 @@ redis_config = RedisConfig(
     db=0,
     password="secure-password",
     username="redis_user",  # Redis 6.0+ ACL support
-    
+
     # Connection pooling
     pool_size=20,
     connect_timeout=10
@@ -208,10 +208,10 @@ admin = CRUDAdmin(
 
 ### When to Use
 
-✅ **Production environments**  
-✅ **High-traffic applications**  
-✅ **Multi-instance deployments**  
-✅ **Applications requiring session persistence**  
+✅ **Production environments**
+✅ **High-traffic applications**
+✅ **Multi-instance deployments**
+✅ **Applications requiring session persistence**
 ✅ **Microservices architectures**
 
 ### Configuration Object Examples
@@ -322,7 +322,7 @@ Redis supports two authentication methods:
 1. **Legacy AUTH (Redis < 6.0)**: Uses only password
    ```python
    from crudadmin import CRUDAdmin, RedisConfig
-   
+
    # URL format
    redis_config = RedisConfig(url="redis://:password@localhost:6379/0")
    admin = CRUDAdmin(
@@ -331,7 +331,7 @@ Redis supports two authentication methods:
        session_backend="redis",
        redis_config=redis_config
    )
-   
+
    # Configuration object format
    redis_config = RedisConfig(password="password")
    admin = CRUDAdmin(
@@ -345,7 +345,7 @@ Redis supports two authentication methods:
 2. **ACL Authentication (Redis 6.0+)**: Uses username and password
    ```python
    from crudadmin import CRUDAdmin, RedisConfig
-   
+
    # URL format
    redis_config = RedisConfig(url="redis://username:password@localhost:6379/0")
    admin = CRUDAdmin(
@@ -354,7 +354,7 @@ Redis supports two authentication methods:
        session_backend="redis",
        redis_config=redis_config
    )
-   
+
    # Configuration object format
    redis_config = RedisConfig(
        username="username",
@@ -452,10 +452,10 @@ admin = CRUDAdmin(
 
 ### When to Use
 
-✅ **High-performance requirements**  
-✅ **Applications with simple session needs**  
-✅ **Existing Memcached infrastructure**  
-❌ **Applications requiring session persistence**  
+✅ **High-performance requirements**
+✅ **Applications with simple session needs**
+✅ **Existing Memcached infrastructure**
+❌ **Applications requiring session persistence**
 ❌ **Audit requirements**
 
 ---
@@ -483,11 +483,11 @@ admin = CRUDAdmin(
 
 ### When to Use
 
-✅ **Audit requirements**  
-✅ **Compliance needs**  
-✅ **Small to medium applications**  
-✅ **Admin session monitoring**  
-❌ **High-traffic applications**  
+✅ **Audit requirements**
+✅ **Compliance needs**
+✅ **Small to medium applications**
+✅ **Admin session monitoring**
+❌ **High-traffic applications**
 ❌ **Performance-critical scenarios**
 
 ---
@@ -548,9 +548,9 @@ admin = CRUDAdmin(
 
 ### When to Use
 
-✅ **Production environments with audit needs**  
-✅ **Compliance requirements + performance**  
-✅ **Admin session monitoring + scalability**  
+✅ **Production environments with audit needs**
+✅ **Compliance requirements + performance**
+✅ **Admin session monitoring + scalability**
 ✅ **Best of both worlds scenarios**
 
 ---
@@ -938,4 +938,4 @@ After configuring your session backend:
 3. **[Learn the Interface](interface.md)** for daily operations
 4. **[Explore Common Patterns](common-patterns.md)** for advanced scenarios
 
-For production deployments, see [Advanced Topics](../advanced/overview.md) for comprehensive security, monitoring, and scaling strategies. 
+For production deployments, see [Advanced Topics](../advanced/overview.md) for comprehensive security, monitoring, and scaling strategies.

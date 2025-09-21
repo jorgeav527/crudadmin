@@ -1,21 +1,27 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.1
+    rev: v0.13.1
     hooks:
       - id: ruff
-        args: ["check", "crudadmin", "--fix"]
+        args: ["--fix", "crudadmin"]
       - id: ruff-format
         args: ["crudadmin"]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.16.1
+    rev: v1.18.2
     hooks:
       - id: mypy
-        args: ["crudadmin", "--strict"]
+        args: ["--strict"]
+        files: ^crudadmin/
+        additional_dependencies:
+          - sqlalchemy[mypy]>=2.0.36
+          - fastapi>=0.115.6
+          - pydantic>=2.10.4
+          - sqlalchemy-utils>=0.41.2

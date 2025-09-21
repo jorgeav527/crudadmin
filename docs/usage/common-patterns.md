@@ -34,41 +34,41 @@ A common pattern is managing content with related models (users, posts, comments
 
     class User(Base):
         __tablename__ = "users"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         username = Column(String(50), unique=True, index=True)
         email = Column(String(100), unique=True, index=True)
         full_name = Column(String(100))
         is_active = Column(Boolean, default=True)
         created_at = Column(DateTime, default=datetime.utcnow)
-        
+
         # Relationships
         posts = relationship("Post", back_populates="author")
         comments = relationship("Comment", back_populates="author")
 
     class Category(Base):
         __tablename__ = "categories"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         name = Column(String(50), unique=True)
         description = Column(Text)
-        
+
         # Relationships
         posts = relationship("Post", back_populates="category")
 
     class Tag(Base):
         __tablename__ = "tags"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         name = Column(String(30), unique=True)
         color = Column(String(7))  # Hex color code
-        
+
         # Relationships
         posts = relationship("Post", secondary=post_tags, back_populates="tags")
 
     class Post(Base):
         __tablename__ = "posts"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         title = Column(String(200))
         content = Column(Text)
@@ -78,7 +78,7 @@ A common pattern is managing content with related models (users, posts, comments
         published = Column(Boolean, default=False)
         created_at = Column(DateTime, default=datetime.utcnow)
         updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-        
+
         # Relationships
         author = relationship("User", back_populates="posts")
         category = relationship("Category", back_populates="posts")
@@ -87,14 +87,14 @@ A common pattern is managing content with related models (users, posts, comments
 
     class Comment(Base):
         __tablename__ = "comments"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         content = Column(Text)
         author_id = Column(Integer, ForeignKey("users.id"))
         post_id = Column(Integer, ForeignKey("posts.id"))
         approved = Column(Boolean, default=False)
         created_at = Column(DateTime, default=datetime.utcnow)
-        
+
         # Relationships
         author = relationship("User", back_populates="comments")
         post = relationship("Post", back_populates="comments")
@@ -126,7 +126,7 @@ A common pattern is managing content with related models (users, posts, comments
     class UserRead(UserBase):
         id: int
         created_at: datetime
-        
+
         class Config:
             from_attributes = True
 
@@ -143,7 +143,7 @@ A common pattern is managing content with related models (users, posts, comments
 
     class CategoryRead(CategoryBase):
         id: int
-        
+
         class Config:
             from_attributes = True
 
@@ -161,7 +161,7 @@ A common pattern is managing content with related models (users, posts, comments
 
     class TagRead(TagBase):
         id: int
-        
+
         class Config:
             from_attributes = True
 
@@ -187,7 +187,7 @@ A common pattern is managing content with related models (users, posts, comments
         author_id: int
         created_at: datetime
         updated_at: datetime
-        
+
         class Config:
             from_attributes = True
 
@@ -209,7 +209,7 @@ A common pattern is managing content with related models (users, posts, comments
         post_id: int
         approved: bool
         created_at: datetime
-        
+
         class Config:
             from_attributes = True
     ```
@@ -299,7 +299,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
 
     class Customer(Base):
         __tablename__ = "customers"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         email = Column(String(100), unique=True, index=True)
         first_name = Column(String(50))
@@ -307,24 +307,24 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
         phone = Column(String(20))
         is_active = Column(Boolean, default=True)
         created_at = Column(DateTime, default=datetime.utcnow)
-        
+
         # Relationships
         orders = relationship("Order", back_populates="customer")
 
     class ProductCategory(Base):
         __tablename__ = "product_categories"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         name = Column(String(100), unique=True)
         description = Column(Text)
         is_active = Column(Boolean, default=True)
-        
+
         # Relationships
         products = relationship("Product", back_populates="category")
 
     class Product(Base):
         __tablename__ = "products"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         sku = Column(String(50), unique=True, index=True)
         name = Column(String(200))
@@ -335,14 +335,14 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
         stock_quantity = Column(Integer, default=0)
         is_active = Column(Boolean, default=True)
         created_at = Column(DateTime, default=datetime.utcnow)
-        
+
         # Relationships
         category = relationship("ProductCategory", back_populates="products")
         order_items = relationship("OrderItem", back_populates="product")
 
     class Order(Base):
         __tablename__ = "orders"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         order_number = Column(String(20), unique=True, index=True)
         customer_id = Column(Integer, ForeignKey("customers.id"))
@@ -351,21 +351,21 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
         shipping_address = Column(Text)
         order_date = Column(DateTime, default=datetime.utcnow)
         shipped_date = Column(DateTime, nullable=True)
-        
+
         # Relationships
         customer = relationship("Customer", back_populates="orders")
         items = relationship("OrderItem", back_populates="order")
 
     class OrderItem(Base):
         __tablename__ = "order_items"
-        
+
         id = Column(Integer, primary_key=True, index=True)
         order_id = Column(Integer, ForeignKey("orders.id"))
         product_id = Column(Integer, ForeignKey("products.id"))
         quantity = Column(Integer)
         unit_price = Column(Decimal(10, 2))
         total_price = Column(Decimal(10, 2))
-        
+
         # Relationships
         order = relationship("Order", back_populates="items")
         product = relationship("Product", back_populates="order_items")
@@ -406,7 +406,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
     class CustomerRead(CustomerBase):
         id: int
         created_at: datetime
-        
+
         class Config:
             from_attributes = True
 
@@ -425,7 +425,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
 
     class ProductCategoryRead(ProductCategoryBase):
         id: int
-        
+
         class Config:
             from_attributes = True
 
@@ -462,7 +462,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
     class ProductRead(ProductBase):
         id: int
         created_at: datetime
-        
+
         class Config:
             from_attributes = True
 
@@ -471,7 +471,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
         customer_id: int
         status: OrderStatus = OrderStatus.pending
         shipping_address: str
-        
+
     class OrderCreate(OrderBase):
         order_number: str = Field(..., max_length=20)
         total_amount: Decimal = Field(..., ge=0, decimal_places=2)
@@ -487,7 +487,7 @@ Managing products, inventory, orders, and customers in an e-commerce admin.
         total_amount: Decimal
         order_date: datetime
         shipped_date: Optional[datetime]
-        
+
         class Config:
             from_attributes = True
     ```
@@ -560,8 +560,8 @@ crud_admin.add_view(
 ## Role-Based Access Pattern
 
 !!! note "Workaround Pattern"
-    **Important**: CRUDAdmin does not currently support built-in role-based access control. The patterns shown below are workarounds that create separate admin instances with different configurations to simulate different access levels. 
-    
+    **Important**: CRUDAdmin does not currently support built-in role-based access control. The patterns shown below are workarounds that create separate admin instances with different configurations to simulate different access levels.
+
     Future versions of CRUDAdmin may include native RBAC features. For now, use these patterns if you need different admin interfaces for different user roles.
 
 ### Different Admin Levels
@@ -604,7 +604,7 @@ super_admin.add_view(
 # Content Editor - Limited access
 content_admin = CRUDAdmin(
     session_backend="redis",
-    secret_key="content-editor-secret", 
+    secret_key="content-editor-secret",
     title="Content Editor",
     mount_path="/content"
 )
@@ -730,7 +730,7 @@ class ProductUpdateAdvanced(BaseModel):
             raise ValueError('Price cannot exceed $10,000')
         return v
 
-    @field_validator('stock_quantity') 
+    @field_validator('stock_quantity')
     @classmethod
     def stock_cannot_be_negative(cls, v):
         if v is not None and v < 0:
@@ -781,11 +781,11 @@ class OrderUpdateAdvanced(BaseModel):
                 raise ValueError('Shipped orders must have shipped date')
             if not self.tracking_number:
                 raise ValueError('Shipped orders must have tracking number')
-                
+
         if self.status == OrderStatus.delivered:
             if not self.shipped_date:
                 raise ValueError('Delivered orders must have been shipped first')
-                
+
         return self
 ```
 
@@ -813,7 +813,7 @@ crud_admin = CRUDAdmin(
 # Enable database indexes in your models
 class Product(Base):
     __tablename__ = "products"
-    
+
     id = Column(Integer, primary_key=True, index=True)
     sku = Column(String(50), unique=True, index=True)  # Indexed for fast lookup
     name = Column(String(200), index=True)             # Indexed for search
@@ -833,7 +833,7 @@ class ProductListRead(BaseModel):
     name: str
     price: Decimal
     is_active: bool
-    
+
     class Config:
         from_attributes = True
 
@@ -849,7 +849,7 @@ class ProductDetailRead(BaseModel):
     stock_quantity: int
     is_active: bool
     created_at: datetime
-    
+
     class Config:
         from_attributes = True
 
@@ -910,7 +910,7 @@ def setup_admin():
         title="Your App Admin",
         mount_path=""  # Mounted at /admin already
     )
-    
+
     # Register your models
     crud_admin.add_view(
         model=User,
@@ -918,21 +918,21 @@ def setup_admin():
         update_schema=UserUpdate,
         read_schema=AdminUserRead
     )
-    
+
     crud_admin.add_view(
         model=Product,
         create_schema=ProductCreate,
         update_schema=ProductUpdate,
         read_schema=AdminProductRead
     )
-    
+
     crud_admin.add_view(
         model=Order,
         create_schema=OrderCreate,
         update_schema=OrderUpdate,
         read_schema=AdminOrderRead
     )
-    
+
     return crud_admin.get_app()
 ```
 
@@ -954,14 +954,14 @@ class AdminConfig:
 # Use in setup
 def setup_admin():
     from crudadmin import CRUDAdmin, RedisConfig
-    
+
     config = AdminConfig()
-    
+
     # Configure Redis if URL provided
     redis_config = None
     if config.REDIS_URL:
         redis_config = RedisConfig(url=config.REDIS_URL)
-    
+
     crud_admin = CRUDAdmin(
         session_backend=config.SESSION_BACKEND,
         redis_config=redis_config,
@@ -969,7 +969,7 @@ def setup_admin():
         secret_key=config.SECRET_KEY,
         title=config.TITLE
     )
-    
+
     # Register models...
     return crud_admin.get_app()
 ```
@@ -1000,15 +1000,15 @@ crud_admin = CRUDAdmin(
     session_backend="redis",
     redis_config=redis_config,
     secret_key=os.getenv("ADMIN_SECRET_KEY"),  # Strong random key
-    
+
     # Session management settings
     session_timeout_minutes=60,  # 1 hour timeout
     max_sessions_per_user=5,
-    
+
     # Built-in IP restrictions
     allowed_ips=["127.0.0.1", "192.168.1.100"],  # Specific IPs
     allowed_networks=["192.168.1.0/24", "10.0.0.0/8"],  # Network ranges
-    
+
     # Additional security
     secure_cookies=True,
     enforce_https=True

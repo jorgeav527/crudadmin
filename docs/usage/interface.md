@@ -125,7 +125,7 @@ Forms include different field types automatically generated from your schemas:
 #### Bulk Deletion
 
 1. **Select multiple records** using checkboxes
-2. **Click "🗑 Delete Selected"** button  
+2. **Click "🗑 Delete Selected"** button
 3. **Confirm bulk deletion** for all selected items
 
 ![Delete Confirmation Dialog](../assets/screenshots/delete-confirmation.png)
@@ -324,4 +324,4 @@ Monitor admin activity through the event log system:
 
 After mastering the basic interface operations, explore the **[Advanced Topics](../advanced/overview.md)** section for production features and sophisticated configurations.
 
-The admin interface provides everything you need for daily data management. With practice, you'll develop efficient workflows that make managing your application data quick and reliable. 
+The admin interface provides everything you need for daily data management. With practice, you'll develop efficient workflows that make managing your application data quick and reliable.

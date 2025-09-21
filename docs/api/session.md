@@ -217,13 +217,13 @@ await session_manager.terminate_user_sessions(user_id)
 session_manager = SessionManager(
     # Limit concurrent sessions per user
     max_sessions_per_user=5,
-    
+
     # Automatic session expiration
     session_timeout_minutes=30,
-    
+
     # CSRF protection
     csrf_token_bytes=32,
-    
+
     # Login rate limiting
     login_max_attempts=5,
     login_window_minutes=15
@@ -269,17 +269,17 @@ session_manager = SessionManager(
     redis_port=6379,
     redis_db=0,
     redis_password=None,
-    
+
     # Session limits
     max_sessions_per_user=5,
     session_timeout_minutes=30,
-    
+
     # Cleanup
     cleanup_interval_minutes=15,
-    
+
     # CSRF
     csrf_token_bytes=32,
-    
+
     # Rate limiting
     login_max_attempts=5,
     login_window_minutes=15
@@ -329,11 +329,11 @@ crud_admin = CRUDAdmin(
     # Session backend configuration
     session_backend="redis",
     redis_url="redis://localhost:6379",
-    
+
     # Session settings
     session_timeout=30,  # minutes
     max_sessions_per_user=5,
-    
+
     # Security
     secret_key="your-secret-key",
     csrf_protection=True
@@ -483,4 +483,4 @@ print(f"Session metadata: {session_data.metadata}")
 print(f"Device info: {session_data.device_info}")
 ```
 
-The session management system provides a robust, secure foundation for authentication in CRUDAdmin with flexibility to scale from development to production environments. 
+The session management system provides a robust, secure foundation for authentication in CRUDAdmin with flexibility to scale from development to production environments.

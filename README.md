@@ -28,10 +28,10 @@
 
 **Documentation**: [https://benavlabs.github.io/crudadmin/](https://benavlabs.github.io/crudadmin/)
 
-> \[!IMPORTANT\]  
+> \[!IMPORTANT\]
 > **v0.4.0 Breaking Changes**: Session backend configuration has been completely redesigned. The old method-based API (`admin.use_redis_sessions()`, etc.) has been removed in favor of a cleaner constructor-based approach. **Existing code will need updates.** See the [v0.4.0 release notes](https://github.com/benavlabs/crudadmin/releases) for migration guide and examples.
 
-> \[!WARNING\]  
+> \[!WARNING\]
 > CRUDAdmin is still experimental. While actively developed and tested, APIs may change between versions. Upgrade with caution in production environments, always carefully reading the changelog.
 
 ## Features
@@ -117,7 +117,7 @@ async def lifespan(app: FastAPI):
     # Initialize database tables
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    
+
     # Initialize admin interface
     await admin.initialize()
     yield
@@ -163,7 +163,7 @@ from crudadmin import CRUDAdmin, RedisConfig
 # Using configuration object (recommended)
 redis_config = RedisConfig(host="localhost", port=6379, db=0)
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY="key",
     session_backend="redis",
     redis_config=redis_config
@@ -171,7 +171,7 @@ admin = CRUDAdmin(
 
 # Or using a dictionary
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY="key",
     session_backend="redis",
     redis_config={"host": "localhost", "port": 6379, "db": 0}
@@ -180,7 +180,7 @@ admin = CRUDAdmin(
 # Or using Redis URL
 redis_config = RedisConfig(url="redis://localhost:6379/0")
 admin = CRUDAdmin(
-    session=get_session, 
+    session=get_session,
     SECRET_KEY="key",
     session_backend="redis",
     redis_config=redis_config
@@ -231,15 +231,15 @@ admin = CRUDAdmin(
 
 ## What You Get
 
-- **Secure Authentication** - Login/logout with session management  
-- **Auto-Generated Forms** - Create and edit forms built from your Pydantic schemas  
-- **Data Tables** - Paginated, sortable tables for viewing your data  
-- **CRUD Operations** - Full Create, Read, Update, Delete functionality  
-- **Responsive UI** - Works on desktop and mobile devices  
-- **Dark/Light Themes** - Toggle between themes  
-- **Input Validation** - Built-in validation using your Pydantic schemas  
-- **Event Tracking** - Monitor all admin actions with audit trails  
-- **Health Monitoring** - Real-time system status and diagnostics  
+- **Secure Authentication** - Login/logout with session management
+- **Auto-Generated Forms** - Create and edit forms built from your Pydantic schemas
+- **Data Tables** - Paginated, sortable tables for viewing your data
+- **CRUD Operations** - Full Create, Read, Update, Delete functionality
+- **Responsive UI** - Works on desktop and mobile devices
+- **Dark/Light Themes** - Toggle between themes
+- **Input Validation** - Built-in validation using your Pydantic schemas
+- **Event Tracking** - Monitor all admin actions with audit trails
+- **Health Monitoring** - Real-time system status and diagnostics
 
 ## Documentation
 

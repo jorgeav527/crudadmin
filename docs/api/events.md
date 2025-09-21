@@ -302,4 +302,4 @@ Use event data for monitoring:
 - Resource modification frequency
 - User behavior analysis
 
-The event system provides a complete audit trail for compliance, security monitoring, and operational insights into your CRUDAdmin instance. 
+The event system provides a complete audit trail for compliance, security monitoring, and operational insights into your CRUDAdmin instance.
